@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Kuş ve Akva Dünyası</string>
+    <string name="zone_room">Kişisel Oda</string>
+    <string name="zone_shop">Dükkan</string>
+    <string name="zone_sandbox">Serbest Arsa</string>
+    <string name="zone_pier">Sahil İskelesi</string>
+    <string name="currency_gold">Altın</string>
+    <string name="reputation_label">İtibar</string>
+    <string name="day_label">Gün</string>
+    <string name="action_build">İnşa Et</string>
+    <string name="action_catalog">Toptancı</string>
+    <string name="action_genetics">Genetik</string>
+    <string name="action_album">Albüm</string>
+    <string name="action_quests">Görevler</string>
+    <string name="action_minigames">Mini Oyun</string>
+    <string name="action_parrot">Papağan</string>
+    <string name="action_shop_mgr">Yönetim</string>
+    <string name="creative_mode_label">Yaratıcı Mod</string>
+</resources>

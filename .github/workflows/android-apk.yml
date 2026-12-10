@@ -1,0 +1,65 @@
+name: Android APK Otomatik Derleme & Yayınlama
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build & Publish APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: JDK 17 Kurulumu
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle Önbellek Kurulumu
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Debug Keystore Hazırla
+        run: |
+          if [ -f debug.keystore.base64 ] && [ ! -f debug.keystore ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          fi
+          chmod +x gradlew || true
+
+      - name: Birim Testleri ve Debug APK Derle
+        run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
+
+      - name: APK Dosyasını Hazırla
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk KusAkvaDunyasi-latest.apk
+          ls -lh KusAkvaDunyasi-latest.apk
+
+      - name: APK Build Artifact Yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: KusAkvaDunyasi-latest-apk
+          path: KusAkvaDunyasi-latest.apk
+          retention-days: 30
+
+      - name: Ana Sayfa İndirme Bağlantısı İçin Release Yayınla
+        uses: softprops/action-github-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: latest
+          name: "Güncel APK — Kuş & Akvaryum Dünyası"
+          body: |
+            Her push sonrasında GitHub Actions tarafından otomatik oluşturulan en güncel Android APK sürümüdür.
+            Aşağıdaki **KusAkvaDunyasi-latest.apk** dosyasına tıklayarak doğrudan telefonunuza indirebilirsiniz.
+          files: KusAkvaDunyasi-latest.apk
+          make_latest: "true"
+          prerelease: false

@@ -1,0 +1,6 @@
+{
+  "name": "Kuş ve Akva Dünyası",
+  "description": "Kuş bakımı, konuşan papağan eğitimi, azot döngülü akvaryum, dükkan pazarlığı, genetik üretim ve serbest dünya kurma simülasyonu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
